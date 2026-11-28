@@ -5,18 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>ระบบบริหารจัดการตารางเวรอาจารย์ (FSSS) | วพบ.สปร.นว.</title>
   <link rel="icon" type="image/png" href="https://lh5.googleusercontent.com/d/1tDVKF6qFEl7_avxewudlClYsk9qkrgop">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #f8fafc; }
-    iframe { width: 100%; height: 100%; border: none; display: block; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #f8fafc; font-family: 'Sarabun', sans-serif; }
+    iframe { width: 100%; height: 100%; border: none; display: block; position: relative; z-index: 2; }
+    #wrapperSplash {
+      position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; background: #f8fafc; color: #1e3a8a;
+      transition: opacity 0.25s ease;
+    }
+    .splash-spinner {
+      width: 40px; height: 40px; border: 4px solid #dbeafe; border-top-color: #2563eb;
+      border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .splash-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 4px; }
+    .splash-sub { font-size: 0.86rem; color: #64748b; }
   </style>
 </head>
 <body>
+  <div id="wrapperSplash">
+    <div class="splash-spinner"></div>
+    <div class="splash-title">ระบบบริหารจัดการตารางเวรอาจารย์ (FSSS)</div>
+    <div class="splash-sub">กำลังโหลดหน้าเข้าสู่ระบบ กรุณารอสักครู่...</div>
+  </div>
   <iframe
     id="fsssAppFrame"
     src="https://script.google.com/macros/s/AKfycby_mMW_GRn7KXMi_QYhDxWLH_3zEaQ1N41ZWXJ3sbzzHCm7Rg3m6fw58iHRr4mmLhLp/exec"
     allow="clipboard-write; camera; microphone"
-    allowfullscreen>
+    allowfullscreen
+    onload="var sp=document.getElementById('wrapperSplash');if(sp){sp.style.opacity='0';setTimeout(function(){sp.style.display='none';},260);}">
   </iframe>
   <script>
     (function () {
